@@ -6,6 +6,8 @@ import { ListingsPage } from './pages/ListingsPage';
 import { PropertyDetailPage } from './pages/PropertyDetailPage';
 import { FavoritesPage } from './pages/FavoritesPage';
 import { DashboardPage } from './pages/DashboardPage';
+import { ContactUsPage } from './pages/ContactUsPage';
+import { ScrollToTop } from './components/Layout/ScrollToTop';
 
 const AppContent: React.FC = () => {
   const [walletConnected, setWalletConnected] = useState(false);
@@ -20,7 +22,7 @@ const AppContent: React.FC = () => {
   };
 
   const handleToggleFavorite = (propertyId: string) => {
-    setFavorites(prev => 
+    setFavorites(prev =>
       prev.includes(propertyId)
         ? prev.filter(id => id !== propertyId)
         : [...prev, propertyId]
@@ -33,52 +35,58 @@ const AppContent: React.FC = () => {
 
   return (
     <>
-      <Navbar 
+      <Navbar
         onConnectWallet={handleConnectWallet}
         walletConnected={walletConnected}
       />
-      
+
+      <ScrollToTop behavior='auto' />
+
       <Routes>
-        <Route 
-          path="/" 
+        <Route
+          path="/"
           element={
-            <HomePage 
+            <HomePage
               onToggleFavorite={handleToggleFavorite}
               onPropertyClick={handlePropertyClick}
             />
-          } 
+          }
         />
-        <Route 
-          path="/listings" 
+        <Route
+          path="/listings"
           element={
-            <ListingsPage 
+            <ListingsPage
               onToggleFavorite={handleToggleFavorite}
               onPropertyClick={handlePropertyClick}
             />
-          } 
+          }
         />
-        <Route 
-          path="/property/:id" 
-          element={<PropertyDetailPage onToggleFavorite={handleToggleFavorite} />} 
+        <Route
+          path="/contact-us"
+          element={<ContactUsPage />}
         />
-        <Route 
-          path="/favorites" 
+        <Route
+          path="/property/:id"
+          element={<PropertyDetailPage onToggleFavorite={handleToggleFavorite} />}
+        />
+        <Route
+          path="/favorites"
           element={
-            <FavoritesPage 
+            <FavoritesPage
               favorites={favorites}
               onToggleFavorite={handleToggleFavorite}
               onPropertyClick={handlePropertyClick}
             />
-          } 
+          }
         />
-        <Route 
-          path="/dashboard" 
+        <Route
+          path="/dashboard"
           element={
-            <DashboardPage 
+            <DashboardPage
               walletConnected={walletConnected}
               onConnectWallet={handleConnectWallet}
             />
-          } 
+          }
         />
       </Routes>
     </>

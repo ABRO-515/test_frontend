@@ -22,12 +22,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onToggleFavorite, onProperty
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(16,185,129,0.3),transparent_50%)]"></div>
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_90%_10%,rgba(139,92,246,0.2),transparent_50%)]"></div>
         </div>
-        
+
         {/* Animated background elements */}
         <div className="absolute top-20 left-20 w-72 h-72 bg-blue-400/10 rounded-full blur-3xl animate-pulse"></div>
         <div className="absolute bottom-20 right-20 w-96 h-96 bg-emerald-400/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-r from-purple-500/5 to-pink-500/5 rounded-full blur-3xl animate-pulse delay-500"></div>
-        
+
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32">
           <div className="text-center">
             <h1 className="text-4xl md:text-6xl font-bold mb-6 animate-fade-in">
@@ -100,7 +100,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onToggleFavorite, onProperty
               Experience the future of real estate with blockchain-powered transparency and security.
             </p>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow group">
               <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-emerald-500 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
@@ -111,7 +111,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onToggleFavorite, onProperty
                 Every transaction is secured by blockchain technology, ensuring transparency and immutable records.
               </p>
             </div>
-            
+
             <div className="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow group">
               <div className="w-12 h-12 bg-gradient-to-r from-emerald-500 to-blue-500 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                 <Zap className="w-6 h-6 text-white" />
@@ -121,7 +121,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onToggleFavorite, onProperty
                 Smart contracts enable instant property verification and seamless ownership transfers.
               </p>
             </div>
-            
+
             <div className="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow group">
               <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                 <TrendingUp className="w-6 h-6 text-white" />
@@ -156,7 +156,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onToggleFavorite, onProperty
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {featuredProperties.map((property) => (
               <PropertyCard
@@ -189,9 +189,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onToggleFavorite, onProperty
             >
               Browse Properties
             </Link>
-            <button className="border-2 border-white/30 hover:border-white text-white hover:bg-white/10 px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300">
+            <Link
+              to="/contact-us"
+              className="border-2 border-white/30 cursor-pointer hover:border-white text-white hover:bg-white/10 px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
+            >
               Contact Sales
-            </button>
+            </Link>
+
+
           </div>
         </div>
       </section>
